@@ -1,5 +1,7 @@
 # API endpoints
 
+[TOC]
+
 ## User
 
 ### Authentification
@@ -46,8 +48,8 @@ api/user/auth
 {
   "success": true,
   "data": {
-    "short-term-token": n
-    "long-term-token": o,
+    "short-term-token": n,
+    "long-term-token": o
   }
 }
 ```
@@ -96,8 +98,8 @@ api/user/register
 {
   "success": true,
   "data": {
-    "short-term-token": n
-    "long-term-token": o,
+    "short-term-token": n,
+    "long-term-token": o
   }
 }
 ```
@@ -123,9 +125,9 @@ api/user/get-notifications
   "success": true,
   "data": {
     "notif": [
-     	{...},
-       	{...},
-      	...
+     	{},
+       	{},
+      	{}
     ]
   }
 }
@@ -135,7 +137,146 @@ The response contains a list of notifications objects.
 
 ## Booking
 
-- [ ] todo
+### Get all
+
+This method retrieve all booking of the user
+
+```
+api/booking/get-all
+```
+
+#### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+
+#### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "bookingsLight": {
+     	{...},
+       	{...},
+      	...
+	}
+  }
+}
+```
+
+The response contains a list of light booking object, a short version of the booking object.
+
+### Get all
+
+This method retrieve all booking of the user
+
+```
+api/booking/get-all
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "bookingsLight": {
+     	{...},
+       	{...},
+      	...
+	}
+  }
+}
+```
+
+The response contains a list of light booking object, a short version of the booking object.
+
+### Get
+
+This method get a booking.
+
+```
+api/booking/get
+```
+
+##### Arguments
+
+| Argument | Description                           |
+| :------- | :------------------------------------ |
+| token    | the short term token                  |
+| id       | the unique identifier of the  booking |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "booking": {}
+  }
+}
+```
+
+The response contains a booking object.
+
+### Add
+
+This method add a booking.
+
+```
+api/booking/add
+```
+
+##### Arguments
+
+| Argument  | Description                              |
+| :-------- | :--------------------------------------- |
+| token     | the short term token                     |
+| id        | the unique identifier of the vehicle to book |
+| startDate | the starting date of the booking         |
+| endDate   | the ending date of the booking           |
+| quantity  | the amount of vehicles to book           |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+### Remove
+
+This method remove a booking.
+
+```
+api/booking/remove
+```
+
+##### Arguments
+
+| Argument | Description                       |
+| :------- | :-------------------------------- |
+| token    | the short term token              |
+| id       | the unique identifier of the book |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
 
 ## Vehicle
 
@@ -160,16 +301,12 @@ api/vehicle/get
 {
   "success": true,
   "data": {
-    "vehicles": [
-     	{...},
-       	{...},
-      	...
-    ]
+    "vehicle": {}
   }
 }
 ```
 
-The response contains a list of vehicle objects.
+The response contains a vehicle object.
 
 ## Universe
 
@@ -194,16 +331,12 @@ api/universe/get
 {
   "success": true,
   "data": {
-    "universes": [
-     	{...},
-       	{...},
-      	...
-    ]
+    "universe": {}
   }
 }
 ```
 
-The response contains a list of universe objects.
+The response contains a universe object.
 
 ## Model
 
@@ -298,6 +431,32 @@ api/admin/vehicle/add
 }
 ```
 
+#### Remove
+
+This method allows administrators to remove a vehicle from the database.
+
+*Note: users who booked this vehicle will receive a notification to warn them about this deletion.*
+
+```
+api/admin/vehicle/remove
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| id       | the unique identifier of the vehicle to remove |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
 #### Edit
 
 This method allows administrators to edit a vehicle (description, criterias, etc.).
@@ -369,6 +528,32 @@ api/admin/universe/add
 | :------- | :----------------------------- |
 | token    | the short term token           |
 | universe | the fictionnal universe to add |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+#### Remove
+
+This method allows administrators to remove a fictional universe from the database.
+
+*Note: vehicles which belongs in this universe will also be remove.*
+
+```
+api/admin/universe/remove
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| id       | the unique identifier of the fictionnal universe to remove |
 
 ##### Response
 

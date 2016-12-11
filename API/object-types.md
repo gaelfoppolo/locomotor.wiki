@@ -2,6 +2,8 @@
 
 These are the core objects you'll find, as part of API arguments or responses.
 
+[TOC]
+
 ### Notifications
 
 A notification object contains information about the user's notification.

@@ -17,7 +17,9 @@ For *success*, the `data` property will contain the results of the request.
 ```json
 {
   "success": true, // the request has successed
-  "data": ... // the results object
+  "data": {
+  	// the results object
+  } 
 }
 ```
 
