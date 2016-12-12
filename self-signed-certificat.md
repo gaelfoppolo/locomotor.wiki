@@ -18,7 +18,7 @@ To the "first and last name" question, answer with _localhost_ (to be sure, answ
 
 In order to get the public key, you will need to export the certificate. To do so, use the following command :
 
-`keytool -export -alias localhost -keystore key.pfx -rfc -file certificate.cer`
+`keytool -export -alias localhost -keystore key.pfx -rfc -file certificate.cer -storetype pkcs12`
 
 This certificate will then be stored into another keystore (the one used by the client). Once the certificate is added to the keystore, the _certificate.cer_ file is no longer needed and can be deleted.
 
