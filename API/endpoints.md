@@ -403,6 +403,36 @@ api/search
 
 The response contains a list of light vehicle object, a short version of the vehicle object.
 
+## Image
+
+#### Get
+
+This method get an image.
+
+```
+api/img/get
+```
+
+##### Arguments
+
+| Argument | Description                        |
+| :------- | :--------------------------------- |
+| token    | the short term token               |
+| id       | the unique identifier of the image |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "img": i
+  }
+}
+```
+
+The response contains an image (binary).
+
 ## Admin
 
 ### Vehicle
@@ -643,4 +673,56 @@ api/admin/notification/add
 }
 ```
 
-#### 
+###Image
+
+#### Add
+
+This method allows administrators to add an image to the database.
+
+```
+api/admin/img/add
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+| img      | the image to add     |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "path": p
+  }
+}
+```
+
+The response contains the path of the stored image.
+
+#### Remove
+
+This method allows administrators to remove an image from the database.
+
+```
+api/admin/img/remove
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| id       | the unique identifier of the image to remove |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
