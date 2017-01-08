@@ -1,0 +1,79 @@
+# Grades calculation
+
+In order to generate a grade $G$ for each item, a grade $g_i$ is generate for each criteria of the item.
+
+The sum of the grades is weighted with the number of criteria, noted $C$ and produce $G$, the final grade of the item.
+$$
+\displaystyle G = \displaystyle \frac{1}{C} \sum^C_{i=1}{g_i }
+$$
+Each grade is **between 0 and 1**. The higher the grade is near 1, the higher the criteria or the item is close of the user's request.
+
+Here is an overview table of the possibles comparisons between criterias, based on their type:
+
+|      User's selection type      |      Item's selection type      |    Universe's selection type    |
+| :-----------------------------: | :-----------------------------: | :-----------------------------: |
+| Integer or floating-point range |    Integer or floating-point    | Integer or floating-point range |
+| Integer or floating-point range | Integer or floating-point range | Integer or floating-point range |
+|               Set               |               Set               |       Set with relations        |
+|              Tree               |              Tree               |       Tree with relations       |
+
+## User's selection: an integer or floating-point range
+
+The user's selection is a range $[a;b]$, with $a$ the lower boundary and $b$ the upper boundary.
+
+### Item's selection: an integer or floating-point (unique)
+
+The item's selection is an unique numerical value, noted $x$.
+
+#### Case n°1
+
+$$
+x \in [a;b]
+$$
+
+If $x$ is inside the user's range $[a;b]$, the grade is **1**.
+
+#### Case n°2
+
+$$
+x \notin [a;b]
+$$
+
+If $x$ is outside the user's range $[a;b]$, the grade generated is degressive depending on the distance with closer bound of the user's range.
+
+#### Method
+
+In order to generate the grade, we use the **normal distribution** or **Gaussian distribution**. More precisely, we use the **probability density function (PDF)**. The user's range $[a;b]$ is centered and reduced in order to reprensent the first standard derivation. The user's range is mapped on $[-2;2]$ for simplicity (arbitrary value).
+
+The $x$ value is then centered and reduced and the grade generated is the value on the Gaussian curve.
+
+*Remark* : if $x$ is inside the user's range $[a;b]$ (case n°1), the grade is automatically 1.
+
+##### Formula
+
+$$
+\displaystyle pdf(x, \mu, \sigma) = \frac{1}{\sqrt{2 \pi \sigma^2}}\ e^{-\frac{(x-\mu)^2}{2 \sigma^2}}
+$$
+
+with 
+$$
+\mu = \frac{(a+b)}{2}
+\\
+\sigma = \frac{(b-a)}{2}
+$$
+So, centered and reduced,
+$$
+\displaystyle pdf(t) = \frac{1}{\sqrt{2 \pi}}\ e^{-\frac{1}{2}t^2}
+$$
+with 
+$$
+t = \frac{x - \mu}{\sigma}
+$$
+Assumed $pdf(t)$, the function provinding the density of $t$ in a centered and reduced normal distribution.
+
+Assumed $t$, the value of $x$, centered and reduced.
+$$
+grade = min(1, pdf(t)/pdf(2))
+$$
+
+### 
