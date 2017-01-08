@@ -1,14 +1,14 @@
 # Grades calculation
 
-In order to generate a grade $G$ for each item, a grade $g_i$ is generate for each criteria of the item.
+In order to generate a grade $G$ for each item, a grade $g_i$ is generated for each criteria of the item.
 
-The sum of the grades is weighted with the number of criteria, noted $C$ and produce $G$, the final grade of the item.
+The sum of the grades is weighted with the number of criteria, noted $C$ and produces $G$, the final grade of the item.
 $$
 \displaystyle G = \displaystyle \frac{1}{C} \sum^C_{i=1}{g_i }
 $$
-Each grade is **between 0 and 1**. The higher the grade is near 1, the higher the criteria or the item is close of the user's request.
+Each grade is **between 0 and 1**. The nearer the grade is from 1, the higher the criteria or the item is close of the user's request.
 
-Here is an overview table of the possibles comparisons between criterias, based on their type:
+Here is an overview table of the possible comparisons between criterias, based on their type:
 
 |      User's selection type      |      Item's selection type      |    Universe's selection type    |
 | :-----------------------------: | :-----------------------------: | :-----------------------------: |
@@ -23,7 +23,7 @@ The user's selection is a range $[a;b]$, with $a$ the lower boundary and $b$ the
 
 ### Item's selection: an integer or floating-point (unique)
 
-The item's selection is an unique numerical value, noted $x$.
+The item's selection is a unique numerical value, noted $x$.
 
 #### Case n°1
 
@@ -39,7 +39,7 @@ $$
 x \notin [a;b]
 $$
 
-If $x$ is outside the user's range $[a;b]$, the grade generated is degressive depending on the distance with closer bound of the user's range.
+If $x$ is outside the user's range $[a;b]$, the grade generated is degressive depending on the distance with the closest bound of the user's range.
 
 #### Method
 
