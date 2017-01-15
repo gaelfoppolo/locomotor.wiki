@@ -433,6 +433,32 @@ api/img/get
 
 The response contains an image (binary).
 
+#### Version
+
+This method get the version of the image.
+
+```
+api/img/version
+```
+
+##### Arguments
+
+| Arguments | Description                        |
+| :-------- | :--------------------------------- |
+| token     | the short term token               |
+| id        | the unique identifier of the image |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "version": i
+  }
+}
+```
+
 ## Admin
 
 ### Vehicle
