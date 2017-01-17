@@ -28,7 +28,7 @@ api/user/auth
 {
   "success": true,
   "data": {
-    "short-term-token": n
+    "short-term-token": "NiIcCI6IkpXVCJ9.iOiIxMWRiOnRydWV9.5OrMcBabRMHrjoYZgeFONFh7HgQ"
   }
 }
 ```
@@ -48,8 +48,8 @@ api/user/auth
 {
   "success": true,
   "data": {
-    "short-term-token": n,
-    "long-term-token": o
+    "short-term-token": "NiIcCI6IkpXVCJ9.iOiIxMWRiOnRydWV9.5OrMcBabRMHrjoYZgeFONFh7HgQ",
+    "long-term-token": "eyJhbGciOiJIUzUxM.Im5hbWUiOiJKb2huIFBvdWV0.aFad-lpzdF6pW9i5fuO09",
   }
 }
 ```
@@ -98,8 +98,8 @@ api/user/register
 {
   "success": true,
   "data": {
-    "short-term-token": n,
-    "long-term-token": o
+    "short-term-token": "NiIcCI6IkpXVCJ9.iOiIxMWRiOnRydWV9.5OrMcBabRMHrjoYZgeFONFh7HgQ",
+    "long-term-token": "eyJhbGciOiJIUzUxM.Im5hbWUiOiJKb2huIFBvdWV0.aFad-lpzdF6pW9i5fuO09",
   }
 }
 ```
@@ -139,7 +139,7 @@ The response contains a list of notifications objects.
 
 ### Get all
 
-This method retrieve all booking of the user
+This method retrieve all booking of the user.
 
 ```
 api/booking/get-all
@@ -152,37 +152,6 @@ api/booking/get-all
 | token    | the short term token |
 
 #### Response
-
-```json
-{
-  "success": true,
-  "data": {
-    "bookingsLight": {
-     	{...},
-       	{...},
-      	...
-	}
-  }
-}
-```
-
-The response contains a list of light booking object, a short version of the booking object.
-
-### Get all
-
-This method retrieve all booking of the user
-
-```
-api/booking/get-all
-```
-
-##### Arguments
-
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-
-##### Response
 
 ```json
 {

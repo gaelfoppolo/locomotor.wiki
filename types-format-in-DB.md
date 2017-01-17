@@ -12,7 +12,7 @@ All the types format are shown in JSON. Be aware that the DB does not represent 
       "_id": x, // custom _id created to allow linking to this sub document
       "name": "criteria's name", // always in lowercase and trimmed
       "question": "Question to ask to the user", // trimmed
-      "isComparable": true|false, // wether the criteria can be used for the comparison
+      "isComparable": true|false, // whether the criteria can be used for the comparison
       "unit": unitID, // id of the unit to use. 0 if no unit is used
       "itemType": number, // id of the vehicle criteria's type
       "userType": number, // id of the type the user will have to chose
@@ -106,7 +106,7 @@ All the types format are shown in JSON. Be aware that the DB does not represent 
 }
 ```
 
-### Liste d'entiersIntegers list
+### Integers list
 
 ```json
 "universe": [x, y, z, ...] // value for each entry of the integer list
@@ -170,7 +170,9 @@ All the types format are shown in JSON. Be aware that the DB does not represent 
 - 6. **Weighted string list** - UserType.WEIGHTED_STRING_LIST
 - 7. **Tree** - UserType.TREE
 
-## units collection
+
+
+## Units
 
 Units used to tag some values (integer interval, float interval, integer, float only)
 
@@ -189,7 +191,7 @@ Units used to tag some values (integer interval, float interval, integer, float 
 
 
 
-## universes collection
+## Universes
 
 List of all the existing universes
 
@@ -203,7 +205,7 @@ List of all the existing universes
 
 
 
-## items collection
+## Items
 
 ```json
 {
@@ -226,7 +228,7 @@ List of all the existing universes
 ```
 
 
-## users collection
+## Users
 
 ```json
 {
@@ -251,7 +253,7 @@ List of all the existing universes
 
 
 
-## generalMessages collection
+## General messages
 
 ```json
 {
