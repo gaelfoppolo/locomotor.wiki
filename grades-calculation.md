@@ -111,7 +111,7 @@ The item's range $[x;y]$ intersects or is disjoined from the user's range $[a;b]
 
 #### Method
 
-In order to generate the mark, we the **normal distribution** or **Gaussian distribution**. More precisely, we use the **probability density function (PDF)**. The user's range $[a;b]$ is centered and reduced in order to represent the first standard derivation. The user's range is mapped on $[-2;2]$ for simplicity (arbitrary value).
+In order to generate the mark, we use the **normal distribution** or **Gaussian distribution**. More precisely, we use the **probability density function (PDF)**. The user's range $[a;b]$ is centered and reduced in order to represent the first standard derivation. The user's range is mapped on $[-2;2]$ for simplicity (arbitrary value).
 
 ##### $[x;y]$ intersect $[a;b]$
 
@@ -142,3 +142,98 @@ Here $factor = \frac{1}{(cdf(2) - cdf(-2))}$.
 $$
 grade = max(0.25, min(1, (grade * 0.75) + 0.25)) 
 $$
+
+##### $ [x;y]$ is disjoined from $[a;b]$ :
+
+If the item's range does not intersect with the user range, the integral of the item's range is used as grade, mapped on $[0; 0.25]$.
+
+## User's selection: a set of integer values
+
+The user's selection is a set $U$ of integer values.
+
+The item's criteria is a set $I$ of integer values.
+
+The universe's criteria is a set of integer values with a relation graph $R$.
+
+### Case n°1
+
+$$
+U \subseteq I
+$$
+
+The user's set $U$ is included or is equal, the grade is **1**.
+
+### Case n°2
+
+$$
+I \subset U
+$$
+
+The item's set $I$ is included in the user's set $U$, the grade is proportionnal to the number of values selected by the user. Each value of the item is in fact included in the user's set.
+
+#### Grade
+
+$$
+N = \frac{size(I)}{size(U)}
+$$
+
+### Case n°3
+
+$$
+I \cap U =  \emptyset
+$$
+
+$$
+or
+$$
+
+$$
+I \cap U \neq  \emptyset
+$$
+
+*Remark : we assumed this is not the case n°1 or n°2.*
+
+The item's set $I$ intersects or is disjoined fron the user's set $U$, the grade is calculated with the relations $R$. 
+
+##### Method
+
+In order to generate the mark, we the **Floyd-Warshall**'s algorithm. It allows to compute the distance $d$ of the shortest path between two vertices of the graph and its diameter $D$.
+
+More precisely, for each element of the user's set $U$, the distance $d$ towards each element of the item's set $I$. Each distance $d$ computed is weighted with the diameter $D$, to generate a relative value. This new weighted distance is noted $d'$. The average of the distances $d'$ is then computed.
+
+*Remark* : $d$ can be infinite, if no path exists between two elements. $d'$ will be then negative.
+
+##### Algorithme
+
+$$
+\forall~U_i \in U, \forall~I_j \in I
+\\
+d = floydWarshall(R, U_i,I_j)
+\\
+d' = max(0, \frac{D-d}{D})
+\\
+sumDistance = sumDistance + d'
+$$
+
+
+
+with 
+$$
+sumDistance = 0
+\\
+numberOfPaths = size(U) \times size(I)
+$$
+Assumed $floydWarshall(R, U_i, I_j)$, function computing the distance between $U_i$ and $I_j$ in the graph $R$.
+$$
+grade = \frac{sumDistance}{numberOfPaths}
+$$
+
+## User's selection: a tree
+
+The user's selection is a tree. More precisely, we represent this tree as the set of his leaves, noted $U$.
+
+The item's criteria is a set (of leaves), noted $I$.
+
+The universe's criteria is a set (of leaves, from the *universe* tree) with a graph of relations, noted $R$.
+
+We fall back in the last case, the user's selection is a set of integer values, and we use the same method.

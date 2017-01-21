@@ -6,6 +6,7 @@
   * [API endpoints](https://github.com/gaelfoppolo/locomotor/wiki/endpoints)
   * [API Object types](https://github.com/gaelfoppolo/locomotor/wiki/object-types)
 * [Types format in the DB](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB)
+* [Grades calculations](https://github.com/gaelfoppolo/locomotor/wiki/grades-calculation)
 * [Coding Conventions](https://github.com/gaelfoppolo/locomotor/wiki/coding-conventions)
 
 
