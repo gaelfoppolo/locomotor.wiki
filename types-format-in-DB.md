@@ -130,46 +130,69 @@ All the types format are shown in JSON. Be aware that the DB does not represent 
 
 ### All the existing types
 
-0. **Integer** - Type.INTEGER
-1. **Float** - Type.FLOAT
-2. **Boolean** - Type.BOOLEAN
-3. **Integer interval** - Type.INTEGER_INTERVAL
-4. **Float interval** - Type.FLOAT_INTERVAL
-5. **String list** - Type.STRING_LIST
-6. **Weighted string list** - Type.WEIGHTED_STRING_LIST
-7. **Tree** - Type.TREE
-8. **Integer list** - Type.INTEGER_LIST
-9. **Integer tree** - Type.INTEGER_TREE
+0 - **Integer** - Type.INTEGER
+
+1 - **Float** - Type.FLOAT
+
+2 - **Boolean** - Type.BOOLEAN
+
+3 - **Integer interval** - Type.INTEGER_INTERVAL
+
+4 - **Float interval** - Type.FLOAT_INTERVAL
+
+5 - **String list** - Type.STRING_LIST
+
+6 - **Weighted string list** - Type.WEIGHTED_STRING_LIST
+
+7 - **Tree** - Type.TREE
+
+8 - **Integer list** - Type.INTEGER_LIST
+
+9 - **Integer tree** - Type.INTEGER_TREE
 
 ### Universe types enum values
 
-* 2. **Boolean** - UniverseType.BOOLEAN
+**Boolean** - UniverseType.BOOLEAN
 
-- 3. **Integer interval** - UniverseType.INTEGER_INTERVAL
-- 4. **Float interval** - UniverseType.FLOAT_INTERVAL
-- 5. **String list** - UniverseType.STRING_LIST
-- 6. **Weighted string list** - UniverseType.WEIGHTED_STRING_LIST
-- 7. **Tree** - UniverseType.TREE
+**<u>Integer</u> interval** - UniverseType.INTEGER_INTERVAL
+
+**Float interval** - UniverseType.FLOAT_INTERVAL
+
+**String list** - UniverseType.STRING_LIST
+
+**Weighted string list** - UniverseType.WEIGHTED_STRING_LIST
+
+**Tree** - UniverseType.TREE
 
 ### Vehicle types enum values
 
-- 0. **Integer** - ItemType.INTEGER
-- 1. **Float** - ItemType.FLOAT
-- 2. **Boolean** - ItemType.BOOLEAN
-- 3. **Integer interval** - ItemType.INTEGER_INTERVAL
-- 4. **Float interval** - ItemType.FLOAT_INTERVAL
-- 8. **Integer list** - ItemType.INTEGER_LIST
-- 9. **Integer tree** - ItemType.INTEGER_TREE
+**Integer** - ItemType.INTEGER
+
+**Float** - ItemType.FLOAT
+
+**Boolean** - ItemType.BOOLEAN
+
+**Integer interval** - ItemType.INTEGER_INTERVAL
+
+**Float interval** - ItemType.FLOAT_INTERVAL
+
+**Integer list** - ItemType.INTEGER_LIST
+
+**Integer tree** - ItemType.INTEGER_TREE
 
 ### User type enum values
 
-- 2. **Boolean** - UserType.BOOLEAN
-- 3. **Integer interval** - UserType.INTEGER_INTERVAL
-- 4. **Float interval** - UserType.FLOAT_INTERVAL
-- 5. **String list** - UserType.STRING_LIST
-- 6. **Weighted string list** - UserType.WEIGHTED_STRING_LIST
-- 7. **Tree** - UserType.TREE
+**Boolean** - UserType.BOOLEAN
 
+**Integer interval** - UserType.INTEGER_INTERVAL
+
+**Float interval** - UserType.FLOAT_INTERVAL
+
+**String list** - UserType.STRING_LIST
+
+**Weighted string list** - UserType.WEIGHTED_STRING_LIST
+
+**Tree** - UserType.TREE
 
 
 ## Units
