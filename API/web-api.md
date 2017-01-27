@@ -23,12 +23,13 @@ For *success*, the `data` property will contain the results of the request.
 }
 ```
 
-In case of a `failure`, the `message` property will contain a short human-readable error message.
+In case of a `failure`, the `message` property will contain a short human-readable error message. The `code` property will contain a code describing the error or what to do with it to the client.
 
 ```json
 {
   "success": false,
-  "message": "An error message"
+  "message": "An error message",
+  "code": n
 }
 ```
 
