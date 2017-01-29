@@ -228,7 +228,7 @@ api/booking/remove
 
 ### Get
 
-This method get a item in his full form.
+This method get an item in its full form.
 
 ```
 api/item/get
@@ -258,7 +258,7 @@ The response contains a [full item](https://github.com/gaelfoppolo/locomotor/wik
 
 ### Get
 
-This method get a fictionnal universe.
+This method get a fictionnal universe in its full form.
 
 ```
 api/universe/get
@@ -277,12 +277,12 @@ api/universe/get
 {
   "success": true,
   "data": {
-    "universe": {}
+    "universe": theUniverse
   }
 }
 ```
 
-The response contains a universe object.
+The response contains an [universe](https://github.com/gaelfoppolo/locomotor/wiki/object-types#universe) object.
 
 ## Model
 

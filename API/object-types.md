@@ -112,7 +112,7 @@ A booking object contains information about the user's booking.
 
 ### Item
 
-A item object contains information about the item.
+An item object contains information about the item.
 
 #### Light version
 
@@ -191,3 +191,23 @@ The full version gives a complete view of an item.
 | criterionModel | string | unique identifier of the criteria model  |
 |      name      | string |     always in lowercase and trimmed      |
 |     value      |   -    | Based on the value of `userType` of the criteria's model. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
+
+### Universe
+
+An universe object contains information about the universe, giving a complete view of the object.
+
+```json
+{
+  "_id": "123456789abcdef",
+  "name": "Universe's full name",
+  "description": "Lorem ipsum",
+  "image": "url"
+}
+```
+
+|  Attribute  |  Type  |             Description              |
+| :---------: | :----: | :----------------------------------: |
+|     id      | string |  unique identifier of the universe   |
+|    name     | string |   always in lowercase and trimmed    |
+| description | string | complete description of the universe |
+|    image    | string |           url of the image           |
