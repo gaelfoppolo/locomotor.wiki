@@ -54,29 +54,6 @@ api/user/auth
 }
 ```
 
-### Revoke
-
-This method revokes an short term token. For example, call this to log out a user.
-
-```
-api/user/revoke
-```
-
-##### Arguments
-
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
-
 ### Register
 
 This method is used to create a new user.
@@ -247,22 +224,22 @@ api/booking/remove
 }
 ```
 
-## Vehicle
+## Item
 
 ### Get
 
-This method get a vehicle.
+This method get a item in his full form.
 
 ```
-api/vehicle/get
+api/item/get
 ```
 
 ##### Arguments
 
-| Argument | Description                          |
-| :------- | :----------------------------------- |
-| token    | the short term token                 |
-| id       | the unique identifier of the vehicle |
+| Argument | Description                       |
+| :------- | :-------------------------------- |
+| token    | the short term token              |
+| id       | the unique identifier of the item |
 
 ##### Response
 
@@ -270,12 +247,12 @@ api/vehicle/get
 {
   "success": true,
   "data": {
-    "vehicle": {}
+    "item": theItem
   }
 }
 ```
 
-The response contains a vehicle object.
+The response contains a [full item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#full-version-1) object.
 
 ## Universe
 

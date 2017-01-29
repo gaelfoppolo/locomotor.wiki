@@ -81,10 +81,10 @@ A notification object contains information about the user's notification.
 }
 ```
 
-| Attribute | Type   | Description                              |
-| :-------- | :----- | ---------------------------------------- |
-| id        | string | the unique identifier of the notification |
-| message   | string | the notification message                 |
+| Attribute |  Type  |               Description                |
+| :-------: | :----: | :--------------------------------------: |
+|    id     | string | the unique identifier of the notification |
+|  message  | string |         the notification message         |
 
 ### Booking
 
@@ -116,7 +116,7 @@ A item object contains information about the item.
 
 #### Light version
 
-The light version give a quick glimpse of an item, after a search: name, universe, grade and the 5 best criterias characteristics (name and grade).
+The light version gives a quick glimpse of an item, after a search: name, universe, grade and the 5 best criterias characteristics (name and grade).
 
 ```json
 {
@@ -135,22 +135,59 @@ The light version give a quick glimpse of an item, after a search: name, univers
 }
 ```
 
-| Attribute | Type   | Description                           |
-| :-------- | :----- | ------------------------------------- |
-| name      | string | the full name of the item             |
-| url       | string | url of the image                      |
+| Attribute |  Type  |              Description              |
+| :-------: | :----: | :-----------------------------------: |
+|   name    | string |       the full name of the item       |
+|   image   | string |           url of the image            |
 | universe  | string | the full name of the item's universe  |
-| grade     | double | the grade of the item                 |
+|   grade   | double |         the grade of the item         |
 | criteria  | array  | the criterias of the current category |
-| name      | string | the full name of the criteria         |
-| grade     | double | the grade of the criteria             |
+|   name    | string |     the full name of the criteria     |
+|   grade   | double |       the grade of the criteria       |
 
 #### Full version
 
-```json
+The full version gives a complete view of an item.
 
+```json
+{
+  	"id": "123456789abcdef",
+	"name": "Item full name",
+    "image": "url",
+    "universeID": "234567890bcdefg",
+    "description": "Lorem ipsum",
+    "categories": [
+       {
+         "categoryModel": "345678901cdefgh",
+         "name": "Category full name",
+         "criteria": [
+           	{
+              "criterionModel": "456789012cdefghi",
+              "name": "Criteria full name",
+              "value": {}
+            },
+           {},
+           {}
+           ]
+       },
+       {},
+       {}
+    ]
+}
 ```
 
-| Attribute | Type | Description |
-| :-------- | :--- | ----------- |
-| -         | -    | -           |
+|   Attribute    |  Type  |               Description                |
+| :------------: | :----: | :--------------------------------------: |
+|       id       | string |      unique identifier of the item       |
+|      name      | string |     always in lowercase and trimmed      |
+|     image      | string |             url of the image             |
+|    criteria    | array  |  the criterias of the current category   |
+|   universeID   |  _id   | unique identifier of the universe of the item |
+|  description   | string |     complete description of the item     |
+|   categories   | array  |        the categories of the item        |
+| categoryModel  | string | unique identifier of the category model  |
+|      name      | string |     always in lowercase and trimmed      |
+|    criteria    | array  |     the criterias of the categories      |
+| criterionModel | string | unique identifier of the criteria model  |
+|      name      | string |     always in lowercase and trimmed      |
+|     value      |   -    | Based on the value of `userType` of the criteria's model. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
