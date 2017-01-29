@@ -152,47 +152,47 @@ All the types format are shown in JSON. Be aware that the DB does not represent 
 
 ### Universe types enum values
 
-**Boolean** - UniverseType.BOOLEAN
+2 - **Boolean** - UniverseType.BOOLEAN
 
-**<u>Integer</u> interval** - UniverseType.INTEGER_INTERVAL
+3 - **Integer interval** - UniverseType.INTEGER_INTERVAL
 
-**Float interval** - UniverseType.FLOAT_INTERVAL
+4 - **Float interval** - UniverseType.FLOAT_INTERVAL
 
-**String list** - UniverseType.STRING_LIST
+5 - **String list** - UniverseType.STRING_LIST
 
-**Weighted string list** - UniverseType.WEIGHTED_STRING_LIST
+6 - **Weighted string list** - UniverseType.WEIGHTED_STRING_LIST
 
-**Tree** - UniverseType.TREE
+7 - **Tree** - UniverseType.TREE
 
 ### Vehicle types enum values
 
-**Integer** - ItemType.INTEGER
+0 - **Integer** - ItemType.INTEGER
 
-**Float** - ItemType.FLOAT
+1 - **Float** - ItemType.FLOAT
 
-**Boolean** - ItemType.BOOLEAN
+2 - **Boolean** - ItemType.BOOLEAN
 
-**Integer interval** - ItemType.INTEGER_INTERVAL
+3 - **Integer interval** - ItemType.INTEGER_INTERVAL
 
-**Float interval** - ItemType.FLOAT_INTERVAL
+4 - **Float interval** - ItemType.FLOAT_INTERVAL
 
-**Integer list** - ItemType.INTEGER_LIST
+8 - **Integer list** - ItemType.INTEGER_LIST
 
-**Integer tree** - ItemType.INTEGER_TREE
+9 - **Integer tree** - ItemType.INTEGER_TREE
 
 ### User type enum values
 
-**Boolean** - UserType.BOOLEAN
+2 - **Boolean** - UserType.BOOLEAN
 
-**Integer interval** - UserType.INTEGER_INTERVAL
+3 - **Integer interval** - UserType.INTEGER_INTERVAL
 
-**Float interval** - UserType.FLOAT_INTERVAL
+4 - **Float interval** - UserType.FLOAT_INTERVAL
 
-**String list** - UserType.STRING_LIST
+5 - **String list** - UserType.STRING_LIST
 
-**Weighted string list** - UserType.WEIGHTED_STRING_LIST
+6 - **Weighted string list** - UserType.WEIGHTED_STRING_LIST
 
-**Tree** - UserType.TREE
+7 - **Tree** - UserType.TREE
 
 
 ## Units
