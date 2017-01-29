@@ -350,10 +350,10 @@ api/search
 
 ##### Arguments
 
-| Argument  | Description            |
-| :-------- | :--------------------- |
-| token     | the short term token   |
-| criterias | the array of criterias |
+| Argument  | Description                              |
+| :-------- | :--------------------------------------- |
+| token     | the short term token                     |
+| criterias | the array of criterias (see [criteria search](https://github.com/gaelfoppolo/locomotor/wiki/object-types#criteria-search)) |
 
 ##### Response
 

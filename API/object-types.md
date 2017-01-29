@@ -22,7 +22,9 @@ A model's category object contains all information about a category and their cr
             "userType": number,
             "universeType": number,
             "universe": value,
-        }
+        },
+      	{},
+      	{}
   	]
 }
 ```
@@ -40,6 +42,33 @@ A model's category object contains all information about a category and their cr
 |   userType   | integer | See [user type enum](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#user-type-enum-values) |
 | universeType | integer | See [universe type enum](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#universe-types-enum-values) |
 |   universe   |    -    | Based on the value of `universeType`. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
+
+### Criteria search
+
+A criteria search object contains all information about the user's selection.
+
+```json
+{
+	"categoryId": "123456789abcdef",
+	"criteria": [
+		{
+			"criterionId": "234567891bcdefg",
+			"disableFlex": bool,
+			"value": {}
+		},
+		{},
+      	{}
+	]
+}
+```
+
+|  Attribute  |  Type   |               Description                |
+| :---------: | :-----: | :--------------------------------------: |
+| categoryId  | string  | unique identifier of the category's model |
+|  criteria   |  array  |  the criterias of the current category   |
+| criterionId | string  | unique identifier of the criteria's model |
+| disableFlex | boolean | disable the flexibility for the criteria for comparison |
+|    value    |    -    | Based on the value of `userType` of the criteria. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
 
 ### Notifications
 
