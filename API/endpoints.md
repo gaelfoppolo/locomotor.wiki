@@ -361,16 +361,16 @@ api/search
 {
   "success": true,
   "data": {
-    "vehiclesLight": {
-     	{...},
-       	{...},
-      	...
-	}
+    "results": [
+     	item1,
+       	item2,
+    	item3
+    ]
   }
 }
 ```
 
-The response contains a list of light vehicle object, a short version of the vehicle object.
+The response contains an array of [light item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#light-version-1) object, a light version of the item object. The max size of this array is 10.
 
 ## Image
 

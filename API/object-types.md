@@ -96,9 +96,9 @@ A booking object contains information about the user's booking.
 
 ```
 
-| Attribute | Type | Description |
-| :-------- | :--- | ----------- |
-| -         | -    | -           |
+| Attribute | Type   | Description                              |
+| :-------- | :----- | ---------------------------------------- |
+|           | string | unique identifier of the category's model |
 
 #### Full version
 
@@ -112,17 +112,38 @@ A booking object contains information about the user's booking.
 
 ### Item
 
-A item object contains information about the user's booking.
+A item object contains information about the item.
 
 #### Light version
 
-```json
+The light version give a quick glimpse of an item, after a search: name, universe, grade and the 5 best criterias characteristics (name and grade).
 
+```json
+{
+	"name": "Item full name",
+    "image": "url",
+    "universe": "Universe's full name",
+    "grade": 0.5153040274638176,
+    "criterias": [
+       {
+         "name": "Criteria's full name",
+         "grade": 94.56764
+       },
+       {},
+       {}
+    ]
+}
 ```
 
-| Attribute | Type | Description |
-| :-------- | :--- | ----------- |
-| -         | -    | -           |
+| Attribute | Type   | Description                           |
+| :-------- | :----- | ------------------------------------- |
+| name      | string | the full name of the item             |
+| url       | string | url of the image                      |
+| universe  | string | the full name of the item's universe  |
+| grade     | double | the grade of the item                 |
+| criteria  | array  | the criterias of the current category |
+| name      | string | the full name of the criteria         |
+| grade     | double | the grade of the criteria             |
 
 #### Full version
 
