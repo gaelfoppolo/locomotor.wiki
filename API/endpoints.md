@@ -330,31 +330,15 @@ api/model/get
   "success": true,
   "data": {
     "model": [
-     	{
-          "_id": "123456789abcdef" // custom _id created to allow linking to this sub document
-          "name": "category's name", // always in lowercase and trimmed
-          "criteria" : [
-            {
-              "_id": x, // custom _id created to allow linking to this sub document
-              "name": "criteria's name", // always in lowercase and trimmed
-              "question": "question to ask to the user", // trimmed
-              "isComparable": true|false, // whether the criteria can be used for the comparison
-              "itemType": number, // id of the vehicle criteria's type
-              "userType": number, // id of the type the user will have to chose
-              "universeType": number, // id of the universe
-              "universe": ..., // depends on the universe type, see below
-            }
-  		  ]
-		},
-  		{
-          ...
-  		}
+     	category1,
+  		category2,
+      	category3
 	]
   }
 }
 ```
 
-The response contains a model object. The `universe` field content structure depends on the `universeType`value. See [universe type values](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#universe-types-enum-values) and [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format).
+The response contains a model object, an array of [category's model](https://github.com/gaelfoppolo/locomotor/wiki/object-types#categorys-model).
 
 ## Search
 
