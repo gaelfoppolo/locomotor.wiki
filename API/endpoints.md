@@ -338,7 +338,7 @@ api/model/get
 }
 ```
 
-The response contains a model object, an array of [category's model](https://github.com/gaelfoppolo/locomotor/wiki/object-types#categorys-model).
+The response contains a model object, an array of [category's model](https://github.com/gaelfoppolo/locomotor/wiki/object-types#models-category).
 
 ## Search
 

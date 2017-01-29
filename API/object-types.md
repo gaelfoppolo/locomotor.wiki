@@ -10,14 +10,14 @@ A model's category object contains all information about a category and their cr
 
 ```json
 {
-	"_id": "123456789abcdef"
+	"_id": "123456789abcdef",
     "name": "name of the category", 
     "criteria" : [
     	{
         	"_id": "234567891bcdefg",
             "name": "name of the criteria",
             "question": "Question to ask to the user",
-            "isComparable": true|false,
+            "isComparable": bool,
             "itemType": number, 
             "userType": number,
             "universeType": number,
