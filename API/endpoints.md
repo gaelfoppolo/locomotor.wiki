@@ -116,7 +116,7 @@ The response contains a list of notifications objects.
 
 ### Get all
 
-This method retrieve all booking of the user.
+This method retrieves all booking of an user.
 
 ```
 api/booking/get-all
@@ -134,44 +134,16 @@ api/booking/get-all
 {
   "success": true,
   "data": {
-    "bookingsLight": {
-     	{...},
-       	{...},
-      	...
-	}
+    "bookings": [
+     	booking1,
+       	booking1,
+      	booking3
+	]
   }
 }
 ```
 
-The response contains a list of light booking object, a short version of the booking object.
-
-### Get
-
-This method get a booking.
-
-```
-api/booking/get
-```
-
-##### Arguments
-
-| Argument | Description                           |
-| :------- | :------------------------------------ |
-| token    | the short term token                  |
-| id       | the unique identifier of the  booking |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {
-    "booking": {}
-  }
-}
-```
-
-The response contains a booking object.
+The response contains contains an array of [booking object](https://github.com/gaelfoppolo/locomotor/wiki/object-types#booking).
 
 ### Add
 

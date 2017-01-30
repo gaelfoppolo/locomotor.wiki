@@ -90,25 +90,27 @@ A notification object contains information about the user's notification.
 
 A booking object contains information about the user's booking.
 
-#### Light version
-
 ```json
-
+{
+	"_id": "123456789abcdef",
+    "itemID": "234567891bcdefg",
+    "itemName": "Full name",
+    "itemImage": "url",
+    "qt": 4,
+    "startDate": 123456789,
+    "endDate": 1234567890
+}
 ```
 
-| Attribute | Type   | Description                              |
-| :-------- | :----- | ---------------------------------------- |
-|           | string | unique identifier of the category's model |
-
-#### Full version
-
-```json
-
-```
-
-| Attribute | Type | Description |
-| :-------- | :--- | ----------- |
-| -         | -    | -Booking    |
+| Attribute |  Type  |               Description                |
+| :-------: | :----: | :--------------------------------------: |
+|    _id    | string |     unique identifier of the booking     |
+|  itemID   | string |   unique identifier of the item booked   |
+| itemName  | string |         name of the item booked          |
+| itemImage | string |             url of the image             |
+|    qt     |  int   |           the quantity booked            |
+| startDate |  long  | the start date of the booking (timestamp) |
+|  endDate  |  long  | the end date of the booking (timestamp)  |
 
 ### Item
 
