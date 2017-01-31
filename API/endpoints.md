@@ -127,8 +127,7 @@ api/user/change/username
 ```json
 {
   "success": true,
-  "data": {
-  }
+  "data": {}
 }
 ```
 
@@ -153,8 +152,7 @@ api/user/change/password
 ```json
 {
   "success": true,
-  "data": {
-  }
+  "data": {}
 }
 ```
 
@@ -178,8 +176,7 @@ api/user/remove
 ```json
 {
   "success": true,
-  "data": {
-  }
+  "data": {}
 }
 ```
 
@@ -456,50 +453,45 @@ api/search
 
 The response contains an array of [light item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#light-version-1) object, a light version of the item object. The max size of this array is 10.
 
-## Image
+## Ressource
 
 #### Get
 
-This method get an image.
+This method get a resource.
 
 ```
-api/img/get
+api/resource/get
 ```
 
 ##### Arguments
 
-| Argument | Description                        |
-| :------- | :--------------------------------- |
-| token    | the short term token               |
-| id       | the unique identifier of the image |
+| Argument | Description                           |
+| :------- | :------------------------------------ |
+| token    | the short term token                  |
+| id       | the unique identifier of the resource |
 
 ##### Response
 
 ```json
-{
-  "success": true,
-  "data": {
-    "img": i
-  }
-}
+theFileRequested
 ```
 
-The response contains an image (binary).
+The response contains the resource requested (binary).
 
 #### Version
 
-This method get the version of the image.
+This method get the version of the resource.
 
 ```
-api/img/version
+api/resource/version
 ```
 
 ##### Arguments
 
-| Arguments | Description                        |
-| :-------- | :--------------------------------- |
-| token     | the short term token               |
-| id        | the unique identifier of the image |
+| Arguments | Description                           |
+| :-------- | :------------------------------------ |
+| token     | the short term token                  |
+| id        | the unique identifier of the resource |
 
 ##### Response
 
@@ -507,7 +499,7 @@ api/img/version
 {
   "success": true,
   "data": {
-    "version": i
+    "version": long
   }
 }
 ```
