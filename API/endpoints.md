@@ -81,6 +81,108 @@ api/user/register
 }
 ```
 
+### Info
+
+This method is used to retrieve info of an user.
+
+```
+api/user/info
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "username": "the username",
+    "adminLevel": 0
+  }
+}
+```
+
+### Change the username
+
+This method is used to change the username of an user.
+
+```
+api/user/change/username
+```
+
+##### Arguments
+
+| Argument    | Description          |
+| :---------- | :------------------- |
+| token       | the short term token |
+| newUsername | the new username     |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+  }
+}
+```
+
+### Change the password
+
+This method is used to change the password of an user.
+
+```
+api/user/change/password
+```
+
+##### Arguments
+
+| Argument    | Description          |
+| :---------- | :------------------- |
+| token       | the short term token |
+| oldPassword | the old password     |
+| newPassword | the new password     |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+  }
+}
+```
+
+### Remove
+
+This method is used to delete an user.
+
+```
+api/user/remove
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+| password | the password         |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+  }
+}
+```
+
 ### Get notifications
 
 This method is used to get all the pending notifications of the user.
