@@ -391,6 +391,39 @@ api/model/get
 
 The response contains a model object, an array of [category's model](https://github.com/gaelfoppolo/locomotor/wiki/object-types#models-category).
 
+## Unit
+
+### Get-all
+
+This method get all the units and their alternative forms.
+
+```
+api/unit/get-all
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "units": [
+     	unit1,
+  		unit2,
+      	unit2
+	]
+  }
+}
+```
+
+The response contains a units object, an array of [unit](https://github.com/gaelfoppolo/locomotor/wiki/object-types#unit).
+
 ## Search
 
 This method allows users to search vehicles matching their criterias (flexibility).

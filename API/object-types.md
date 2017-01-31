@@ -21,6 +21,7 @@ A model's category object contains all information about a category and their cr
             "itemType": number, 
             "userType": number,
             "universeType": number,
+          	"unitID": unit,
             "universe": value,
         },
       	{},
@@ -41,7 +42,37 @@ A model's category object contains all information about a category and their cr
 |   itemType   | integer | See [item type enum](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#vehicle-types-enum-values) |
 |   userType   | integer | See [user type enum](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#user-type-enum-values) |
 | universeType | integer | See [universe type enum](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#universe-types-enum-values) |
+|    unitID    | string  | unique identifier of the [unit](https://github.com/gaelfoppolo/locomotor/wiki/object-types#unit) |
 |   universe   |    -    | Based on the value of `universeType`. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
+
+### Unit
+
+A unit object contains all information about a unit and their alternative forms.
+
+```json
+{
+	"_id": "123456789abcdef",
+    "name": "name of the unit", 
+    "alt" : [
+    	{
+        	"shortName": "u",
+            "longName": "unit",
+            "factor": x
+        },
+      	{},
+      	{}
+  	]
+}
+```
+
+| Attribute |  Type  |               Description                |
+| :-------: | :----: | :--------------------------------------: |
+|    _id    | string |      unique identifier of the unit       |
+|   name    | string |     always in lowercase and trimmed      |
+|    alt    | array  |  the alternate form of the current unit  |
+| shortName | string |          short name of the unit          |
+| longName  | string |          long name of the unit           |
+|  factor   | double | the factor (multiple) base on the base unit |
 
 ### Criteria search
 
