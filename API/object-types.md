@@ -101,6 +101,37 @@ A criteria search object contains all information about the user's selection.
 | disableFlex | boolean | disable the flexibility for the criteria for comparison |
 |    value    |    -    | Based on the value of `userType` of the criteria. See [types format](https://github.com/gaelfoppolo/locomotor/wiki/types-format-in-DB#types-format) |
 
+### Search result
+
+The search result gives a quick glimpse of an item, after a search: name, universe, grade and the 5 best criterias characteristics (name and grade).
+
+```json
+{
+	"name": "Item full name",
+    "image": "url",
+    "universe": "Universe's full name",
+    "grade": 0.5153040274638176,
+    "criterias": [
+       {
+         "name": "Criteria's full name",
+         "grade": 94.56764
+       },
+       {},
+       {}
+    ]
+}
+```
+
+| Attribute |  Type  |              Description              |
+| :-------: | :----: | :-----------------------------------: |
+|   name    | string |       the full name of the item       |
+|   image   | string |           url of the image            |
+| universe  | string | the full name of the item's universe  |
+|   grade   | double |         the grade of the item         |
+| criteria  | array  | the criterias of the current category |
+|   name    | string |     the full name of the criteria     |
+|   grade   | double |       the grade of the criteria       |
+
 ### Notifications
 
 A notification object contains information about the user's notification.
@@ -147,36 +178,25 @@ A booking object contains information about the user's booking.
 
 An item object contains information about the item.
 
-#### Light version
+#### Soft version
 
-The light version gives a quick glimpse of an item, after a search: name, universe, grade and the 5 best criterias characteristics (name and grade).
+The soft version gives a partial view of an item.
 
 ```json
 {
+  	"_id": "123456789abcdef",
 	"name": "Item full name",
     "image": "url",
-    "universe": "Universe's full name",
-    "grade": 0.5153040274638176,
-    "criterias": [
-       {
-         "name": "Criteria's full name",
-         "grade": 94.56764
-       },
-       {},
-       {}
-    ]
+    "universe": "Universe full name"
 }
 ```
 
-| Attribute |  Type  |              Description              |
-| :-------: | :----: | :-----------------------------------: |
-|   name    | string |       the full name of the item       |
-|   image   | string |           url of the image            |
-| universe  | string | the full name of the item's universe  |
-|   grade   | double |         the grade of the item         |
-| criteria  | array  | the criterias of the current category |
-|   name    | string |     the full name of the criteria     |
-|   grade   | double |       the grade of the criteria       |
+| Attribute |  Type  |            Description            |
+| :-------: | :----: | :-------------------------------: |
+|    _id    | string |   unique identifier of the item   |
+|   name    | string |   the complete name of the item   |
+|   image   | string |         url of the image          |
+| universe  |  _id   | the complete name of the universe |
 
 #### Full version
 

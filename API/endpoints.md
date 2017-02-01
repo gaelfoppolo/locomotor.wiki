@@ -451,7 +451,7 @@ api/search
 }
 ```
 
-The response contains an array of [light item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#light-version-1) object, a light version of the item object. The max size of this array is 10.
+The response contains an array of [search result](https://github.com/gaelfoppolo/locomotor/wiki/object-types#search-result) object, a quick version of the item object. The max size of this array is 10.
 
 ## Ressource
 
@@ -584,10 +584,10 @@ api/admin/vehicle/edit
 
 #### Get all
 
-This method allows administrators to retrieve all vehicle from the database.
+This method allows administrators to retrieve all vehicle from the database, quickly, with few information.
 
 ```
-api/admin/vehicle/get-all
+api/admin/item/get-all
 ```
 
 ##### Arguments
@@ -602,16 +602,16 @@ api/admin/vehicle/get-all
 {
   "success": true,
   "data": {
-    "vehiclesLight": {
-     	{...},
-       	{...},
-      	...
+    "items": {
+     	itemSoft1,
+       	itemSoft2,
+      	itemSoft3
 	}
   }
 }
 ```
 
-The response contains a list of light vehicle object, a short version of the vehicle object.
+The response contains an array of [light item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#soft-version) object, a short version of the item object.
 
 ### Universe
 
