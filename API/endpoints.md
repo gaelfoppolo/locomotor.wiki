@@ -560,18 +560,20 @@ api/admin/auth
 
 #### Add
 
-This method allows administrators to add a vehicle to the database.
+This method allows administrators to add an item to the database.
 
 ```
-api/admin/vehicle/add
+api/admin/item/add
 ```
 
 ##### Arguments
 
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-| vehicle  | the vehicle to add   |
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| item     | the item to add ([full version](https://github.com/gaelfoppolo/locomotor/wiki/object-types#full-version)*) |
+
+_Note* : without the name of the categories and the name of the criterias._
 
 ##### Response
 
