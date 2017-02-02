@@ -504,7 +504,57 @@ api/resource/version
 }
 ```
 
-## Admin
+## Administrator
+
+### Authentification
+
+This method authentifies the administrator and provide a short term token, used for others endpoints.
+
+If the client already have a long term token, it can authentificate itself with it instead of asking the user to type in a password and a login.
+
+```
+api/admin/auth
+```
+
+#### With a token
+
+##### Arguments
+
+| Argument | Description         |
+| :------- | :------------------ |
+| token    | the long term token |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "short-term-token": "NiIcCI6IkpXVCJ9.iOiIxMWRiOnRydWV9.5OrMcBabRMHrjoYZgeFONFh7HgQ"
+  }
+}
+```
+
+#### With login
+
+##### Arguments
+
+| Argument | Description  |
+| :------- | :----------- |
+| login    | the username |
+| password | the password |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "short-term-token": "NiIcCI6IkpXVCJ9.iOiIxMWRiOnRydWV9.5OrMcBabRMHrjoYZgeFONFh7HgQ",
+    "long-term-token": "eyJhbGciOiJIUzUxM.Im5hbWUiOiJKb2huIFBvdWV0.aFad-lpzdF6pW9i5fuO09",
+  }
+}
+```
 
 ### Vehicle
 
