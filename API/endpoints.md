@@ -180,37 +180,6 @@ api/user/remove
 }
 ```
 
-### Get notifications
-
-This method is used to get all the pending notifications of the user.
-
-```
-api/user/get-notifications
-```
-
-##### Arguments
-
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {
-    "notif": [
-     	{},
-       	{},
-      	{}
-    ]
-  }
-}
-```
-
-The response contains a list of notifications objects.
-
 ## Booking
 
 ### Get all
@@ -556,83 +525,7 @@ api/admin/auth
 }
 ```
 
-### Vehicle
-
-#### Add
-
-This method allows administrators to add an item to the database.
-
-```
-api/admin/item/add
-```
-
-##### Arguments
-
-| Argument | Description                              |
-| :------- | :--------------------------------------- |
-| token    | the short term token                     |
-| item     | the item to add ([full version](https://github.com/gaelfoppolo/locomotor/wiki/object-types#full-version)*) |
-
-_Note* : without the name of the categories and the name of the criterias._
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
-
-#### Remove
-
-This method allows administrators to remove a vehicle from the database.
-
-*Note: users who booked this vehicle will receive a notification to warn them about this deletion.*
-
-```
-api/admin/vehicle/remove
-```
-
-##### Arguments
-
-| Argument | Description                              |
-| :------- | :--------------------------------------- |
-| token    | the short term token                     |
-| id       | the unique identifier of the vehicle to remove |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
-
-#### Edit
-
-This method allows administrators to edit a vehicle (description, criterias, etc.).
-
-```
-api/admin/vehicle/edit
-```
-
-##### Arguments
-
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-| vehicle  | the vehicle modified |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
+### Item
 
 #### Get all
 
@@ -664,6 +557,84 @@ api/admin/item/get-all
 ```
 
 The response contains an array of [light item](https://github.com/gaelfoppolo/locomotor/wiki/object-types#soft-version) object, a short version of the item object.
+
+#### Add
+
+This method allows administrators to add an item to the database.
+
+```
+api/admin/item/add
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| item     | the item to add ([full version](https://github.com/gaelfoppolo/locomotor/wiki/object-types#full-version)*) |
+
+_Note* : without the id, the name of the categories and the name of the criterias._
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+#### Update
+
+This method allows administrators to edit an item (description, criterias, etc.).
+
+```
+api/admin/item/update
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| item     | the item to update ([full version](https://github.com/gaelfoppolo/locomotor/wiki/object-types#full-version)*) |
+
+_Note* : without the name of the categories and the name of the criterias._
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+#### Remove
+
+This method allows administrators to remove an item from the database.
+
+*Note: all the users who booked this item will see their booking removed.*
+
+```
+api/admin/item/remove
+```
+
+##### Arguments
+
+| Argument | Description                              |
+| :------- | :--------------------------------------- |
+| token    | the short term token                     |
+| id       | the unique identifier of the item to remove |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
 
 ### Universe
 
