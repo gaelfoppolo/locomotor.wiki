@@ -132,23 +132,7 @@ The search result gives a quick glimpse of an item, after a search: name, univer
 |   name    | string |     the full name of the criteria     |
 |   grade   | double |       the grade of the criteria       |
 
-### Notifications
-
-A notification object contains information about the user's notification.
-
-```json
-{
-  "id": "01234",
-  "message": "This is a message"
-}
-```
-
-| Attribute |  Type  |               Description                |
-| :-------: | :----: | :--------------------------------------: |
-|    id     | string | the unique identifier of the notification |
-|  message  | string |         the notification message         |
-
-### Booking
+# Booking
 
 A booking object contains information about the user's booking.
 
@@ -251,7 +235,7 @@ An universe object contains information about the universe, giving a complete vi
 
 ```json
 {
-  "_id": "123456789abcdef",
+  "id": "123456789abcdef",
   "name": "Universe's full name",
   "description": "Lorem ipsum",
   "image": "url"

@@ -529,7 +529,7 @@ api/admin/auth
 
 #### Get all
 
-This method allows administrators to retrieve all vehicle from the database, quickly, with few information.
+This method allows administrators to retrieve all item from the database, quickly, with few information.
 
 ```
 api/admin/item/get-all
@@ -638,6 +638,37 @@ api/admin/item/remove
 
 ### Universe
 
+#### Get all
+
+This method allows administrators to retrieve all universe from the database.
+
+```
+api/admin/universe/get-all
+```
+
+##### Arguments
+
+| Argument | Description          |
+| :------- | :------------------- |
+| token    | the short term token |
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "universes": {
+     	universe1,
+       	universe2,
+      	universe3
+	}
+  }
+}
+```
+
+The response contains an array of [universe](https://github.com/gaelfoppolo/locomotor/wiki/object-types#universe) object.
+
 #### Add
 
 This method allows administrators to add a fictionnal universe to the database.
@@ -648,10 +679,36 @@ api/admin/universe/add
 
 ##### Arguments
 
-| Argument | Description                    |
-| :------- | :----------------------------- |
-| token    | the short term token           |
-| universe | the fictionnal universe to add |
+| Argument | Description                     |
+| :------- | :------------------------------ |
+| token    | the short term token            |
+| universe | the fictionnal universe to add* |
+
+_Note* : without the id._
+
+##### Response
+
+```json
+{
+  "success": true,
+  "data": {}
+}
+```
+
+#### Update
+
+This method allows administrators to edit a fictionnal universe (description, etc.).
+
+```
+api/admin/universe/update
+```
+
+##### Arguments
+
+| Argument | Description                      |
+| :------- | :------------------------------- |
+| token    | the short term token             |
+| universe | the fictionnal universe modified |
 
 ##### Response
 
@@ -666,7 +723,7 @@ api/admin/universe/add
 
 This method allows administrators to remove a fictional universe from the database.
 
-*Note: vehicles which belongs in this universe will also be remove.*
+*Note: items which belongs in this universe will also be remove, with their bookings*
 
 ```
 api/admin/universe/remove
@@ -688,93 +745,14 @@ api/admin/universe/remove
 }
 ```
 
-#### Edit
-
-This method allows administrators to edit a fictionnal universe (description, etc.).
-
-```
-api/admin/universe/edit
-```
-
-##### Arguments
-
-| Argument | Description                      |
-| :------- | :------------------------------- |
-| token    | the short term token             |
-| universe | the fictionnal universe modified |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
-
-#### Get all
-
-This method allows administrators to retrieve all fictionnal universe from the database.
-
-```
-api/admin/universe/get-all
-```
-
-##### Arguments
-
-| Argument | Description          |
-| :------- | :------------------- |
-| token    | the short term token |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {
-    "universes": {
-     	{...},
-       	{...},
-      	...
-	}
-  }
-}
-```
-
-The response contains a list of universe objects.
-
-### Add notification
-
-This method allows administrators to add a global notification, that will be display to all users.
-
-```
-api/admin/notification/add
-```
-
-##### Arguments
-
-| Argument | Description            |
-| :------- | :--------------------- |
-| token    | the short term token   |
-| message  | the message to display |
-
-##### Response
-
-```json
-{
-  "success": true,
-  "data": {}
-}
-```
-
-###Image
+###Resource
 
 #### Add
 
 This method allows administrators to add an image to the database.
 
 ```
-api/admin/img/add
+api/admin/resource/add
 ```
 
 ##### Arguments
@@ -802,7 +780,7 @@ The response contains the path of the stored image.
 This method allows administrators to remove an image from the database.
 
 ```
-api/admin/img/remove
+api/admin/resource/remove
 ```
 
 ##### Arguments
